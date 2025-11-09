@@ -1,0 +1,62 @@
+<Window x:Class="RaytracerWPF.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Ray Tracer WPF - Debug Modes" Height="800" Width="1100" MinHeight="600" MinWidth="900">
+	<Grid Margin="12">
+		<Grid.ColumnDefinitions>
+			<ColumnDefinition Width="300"/>
+			<ColumnDefinition Width="12"/>
+			<ColumnDefinition Width="*"/>
+		</Grid.ColumnDefinitions>
+
+		<!-- Controls -->
+		<StackPanel Grid.Column="0" VerticalAlignment="Stretch">
+			<TextBlock Text="Параметры сцены" FontWeight="Bold" FontSize="16" Margin="0,0,0,8"/>
+
+			<StackPanel Orientation="Horizontal" Margin="0,4">
+				<TextBlock Text="Ширина:" Width="120" VerticalAlignment="Center"/>
+				<TextBox x:Name="WidthBox" Text="400" Width="120"/>
+			</StackPanel>
+			<StackPanel Orientation="Horizontal" Margin="0,4">
+				<TextBlock Text="Высота:" Width="120" VerticalAlignment="Center"/>
+				<TextBox x:Name="HeightBox" Text="300" Width="120"/>
+			</StackPanel>
+
+			<Separator Margin="0,8"/>
+
+			<TextBlock Text="Режим рендеринга" FontWeight="Bold" Margin="0,4"/>
+			<ComboBox x:Name="RenderModeCombo" SelectedIndex="0" Height="26" Margin="0,4">
+				<ComboBoxItem Content="Полный рендеринг"/>
+				<ComboBoxItem Content="Только геометрия"/>
+				<ComboBoxItem Content="Диффузное освещение"/>
+				<ComboBoxItem Content="Только тени"/>
+				<ComboBoxItem Content="Визуализация нормалей"/>
+			</ComboBox>
+
+			<TextBlock Text="Сфера 1 (x y z r R G B)" Margin="0,8,0,4"/>
+			<TextBox x:Name="Sphere1Box" Text="0 0 -5 1 1 0 0"/>
+			<TextBlock Text="Сфера 2 (опц.)" Margin="0,8,0,4"/>
+			<TextBox x:Name="Sphere2Box" Text="-1.5 -0.2 -6 0.8 0 1 0"/>
+			<TextBlock Text="Сфера 3 (опц.)" Margin="0,8,0,4"/>
+			<TextBox x:Name="Sphere3Box" Text="1.5 0.3 -4 0.6 0 0 1"/>
+
+			<Separator Margin="0,8"/>
+			<TextBlock Text="Источник света (x y z)" Margin="0,4"/>
+			<TextBox x:Name="LightBox" Text="2 3 -1"/>
+
+			<Separator Margin="0,8"/>
+			<Button x:Name="RenderBtn" Content="Рендер" Height="36" Click="RenderBtn_Click"/>
+			<Button x:Name="SaveBtn" Content="Сохранить PNG" Height="32" Margin="0,8,0,0" Click="SaveBtn_Click"/>
+			<TextBlock x:Name="StatusText" Margin="0,8,0,0" TextWrapping="Wrap"/>
+		</StackPanel>
+
+		<GridSplitter Grid.Column="1" Width="12" ResizeBehavior="PreviousAndNext" HorizontalAlignment="Stretch"/>
+
+		<!-- Image viewport -->
+		<Border Grid.Column="2" BorderBrush="Gray" BorderThickness="1" CornerRadius="4">
+			<ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+				<Image x:Name="Viewport" Stretch="None"/>
+			</ScrollViewer>
+		</Border>
+	</Grid>
+</Window>
